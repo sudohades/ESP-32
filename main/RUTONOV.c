@@ -19,6 +19,8 @@
 #include "led_strip.h"
 #include "sdkconfig.h"
 
+#include "entry_txt.h"
+
 #define LED_GPIO 2
 
 static void blink_led(int gpio_num, int delay_ms)
@@ -106,7 +108,8 @@ static void wifi_scan(void)
 }
 
 void app_main(void)
-{
+{   
+    fwrite(entry_txt, 1, entry_txt_len, stdout);
     wifi_scan();
 
     blink_led(LED_GPIO, 500);
